@@ -1,0 +1,338 @@
+/* ===== Global ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #0b74e6;
+}
+
+/* ===== Section container ===== */
+.section {
+  width: 95%;
+  max-width: 1000px;
+  background: linear-gradient(to bottom, #ffffff, #f1f7ff);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+/* ===== Edit button (Patient Info) ===== */
+.edit-link {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  padding: 10px 18px;
+  background: #ff6b81;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.edit-link:hover { background: #e63946; }
+
+/* ===== Personal Info Table ===== */
+.personal-info {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.info-table {
+  border-collapse: collapse;
+  min-width: 300px;
+  width: 100%;
+}
+
+.info-table th,
+.info-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.info-table th {
+  background: #ffdfd3;
+  color: #e63946;
+  font-weight: bold;
+}
+
+.info-table td {
+  background: #fff3e6;
+  color: #333;
+}
+
+/* ===== Tables - Medical History ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  text-align: center;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+th {
+  background: #6bc1ff;
+  color: #fff;
+}
+
+/* Status labels */
+.status {
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 12px;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+.need { background: #ffe3e3; color: #c92a2a; }
+.under { background: #fff3bf; color: #d9480f; }
+.stable { background: #d3f9d8; color: #2b8a3e; }
+.normal { background: #e7f5ff; color: #1c7ed6; }
+.complete { background: #e6fcf5; color: #099268; }
+
+/* Health Records Cards */
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.record-card {
+  background: linear-gradient(to bottom, #ffffff, #f0f8ff);
+  border-radius: 15px;
+  padding: 20px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.record-card:hover { transform: translateY(-5px); }
+
+.record-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.record-card h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #0b74e6;
+}
+
+.details {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.btn-view {
+  margin-top: 10px;
+  background: #ff6b81;
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-view:hover { background: #e63946; }
+
+/* Modals */
+.modal-bg {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 99;
+}
+
+.modal {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.modal h3 { margin-top: 0; color: #ff6b81; }
+
+.modal-close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  color: #e63946;
+}
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.btn {
+  background: #0b74e6;
+  color: #fff;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn:hover { background: #095cb8; }
+
+/* ===== Pharmacy List Styles ===== */
+.pharmacy-list {
+  width: 95%;
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.search-box input {
+  width: 250px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.filter-container { position: relative; }
+.filter-button {
+  padding: 10px 15px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.filter-dropdown {
+  position: absolute;
+  top: 45px; right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  display: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.filter-dropdown label { display: block; margin-bottom: 8px; font-size: 0.9rem; }
+.filter-dropdown select, .filter-dropdown input {
+  width: 100%; padding: 6px 8px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #ccc;
+}
+
+/* Pharmacy Table */
+.pharmacy-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.pharmacy-table th, .pharmacy-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.pharmacy-table th {
+  background: #f1f3f5;
+  font-weight: bold;
+}
+
+.pharmacy-name {
+  cursor: pointer;
+  text-decoration: underline;
+  color: #007bff;
+}
+
+.high { color: #2b8a3e; font-weight: bold; }
+.medium { color: #d97706; font-weight: bold; }
+.low { color: #c92a2a; font-weight: bold; }
+
+/* ===== Pharmacy Detail Page ===== */
+.pharmacy-detail {
+  width: 95%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.pharmacy-detail h1 { margin-bottom: 20px; color: #0b74e6; }
+
+.info-table, .medicine-table {
+  width: 90%;
+  margin: 0 auto 20px auto;
+  border-collapse: collapse;
+}
+
+.info-table td:first-child {
+  font-weight: bold;
+  width: 35%;
+}
+
+.info-table td { padding: 10px; border: 1px solid #ddd; }
+
+.medicine-table th, .medicine-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.medicine-table th {
+  background-color: #f5f5f5;
+}
+
+.in-stock { color: green; font-weight: bold; }
+.low-stock { color: orange; font-weight: bold; }
+.out-stock { color: red; font-weight: bold; }
